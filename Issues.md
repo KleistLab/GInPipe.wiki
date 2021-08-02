@@ -1,6 +1,4 @@
-# GInPipe Issues
-
-This page will be updated with known pipeline issues and suggest ways to solve them.
+This page will be updated with known pipeline errors and warning and suggest ways to solve them.
 
 ### 1  Reference header issue
 
