@@ -1,6 +1,6 @@
 This page will be updated with known pipeline errors and warning and suggest ways to solve them.
 
-### 1  Reference header
+### 1 Reference header
 
 If header of a reference sequence contains whitespaces it will lead to both Minimap2 and the pipeline scripts to truncate the reference name at first whitespace to access the mapping region. For example, if the reference name is: 
 
@@ -20,7 +20,7 @@ To preserve the correct reference name remove whitespaces from header for exampl
 >REFERENCE_NAME
 ```
 
-### 2  R_e estimation space
+### 2 R_e estimation space
 
 Sometimes the last pipeline step - computation of effective reproduction number - may fail due to lack vector space. This is an R0 package issue and can be resolved by reducing the number of simulations. In computeRe.R at:
 
@@ -28,3 +28,9 @@ Sometimes the last pipeline step - computation of effective reproduction number 
 td <- est.R0.TD(as.numeric(unlist(round(input.table$smoothMedian))),GT=GT,t=input.table$date,nsim=8000)
 ```
 set **nsim** parameter to a lower value.
+
+
+### 3 devtools/testthat: object 'testthat_print' not found
+
+This issue encountered, but did not cause an error. Suggested solution can be found at https://github.com/r-lib/rlang/issues/1112 and https://github.com/r-lib/devtools/issues/2309.
+
