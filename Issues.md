@@ -1,3 +1,32 @@
-# GInPipe Wiki
+# GInPipe Issues
 
 This page will be updated with known pipeline issues and suggest ways to solve them.
+
+### 1  Reference header issue
+
+If header of a reference sequence contains whitespaces it will lead to both Minimap2 and the pipeline scripts to truncate the reference name at first whitespace to access the mapping region. For example, if the reference name is: 
+
+```
+>REFERENCE NAME
+```
+
+the header the pipeline will be working with and displaying will be:
+
+```
+>REFERENCE
+```
+
+To preserve the correct reference name remove whitespaces from header for example like this:
+
+```
+>REFERENCE_NAME
+```
+
+### 2  R_e estimation: space issue
+
+Sometimes the last pipeline step - computation of effective reproduction number - may fail due to lack vector space. This is an R0 package issue and can be resolved by reducing the number of simulations. In computeRe.R at:
+
+```
+td <- est.R0.TD(as.numeric(unlist(round(input.table$smoothMedian))),GT=GT,t=input.table$date,nsim=8000)
+```
+set **nsim** parameter to a lower value.
