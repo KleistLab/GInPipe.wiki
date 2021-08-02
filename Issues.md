@@ -34,3 +34,16 @@ set **nsim** parameter to a lower value.
 
 This issue encountered, but did not cause an error. Suggested solution can be found at https://github.com/r-lib/rlang/issues/1112 and https://github.com/r-lib/devtools/issues/2309.
 
+
+### 4 Absent input files
+
+If the following error is printed:
+
+```
+WorkflowError:
+MissingInputException: Missing input files for rule ...
+```
+
+check if the paths to input files are set correctly: 
+
+- If no **--directory/-d** parameter and no **--snakefile** parameter is used in Snakemake call, go to pipeline directory. Moreover, the path to input should be either relative to directory where the GInPIpe file is located, or absolute... (TODO other options) 
