@@ -46,4 +46,6 @@ MissingInputException: Missing input files for rule ...
 
 check if the paths to input files are set correctly: 
 
-- If no **--directory/-d** parameter and no **--snakefile** parameter is used in Snakemake call, go to pipeline directory. Moreover, the path to input should be either relative to directory where the GInPIpe file is located, or absolute... (TODO other options) 
+- If no **--directory/-d** parameter and no **--snakefile** parameter is used in Snakemake call, go to pipeline directory. Moreover, the path to input should be either relative to directory where the GInPIpe file is located, or absolute;
+- If the **--directory/-d** parameter is given, input file path should be either absolute or relative to the given working directory.
+
